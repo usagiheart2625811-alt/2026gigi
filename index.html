@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>令和8年度診療報酬改定 疑義解釈 統合サマリー（その1・その2） — 無床診療所</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:        #1a3a5c;
+    --navy-light:  #2a5280;
+    --accent:      #e8703a;
+    --accent2:     #2e8b7a;
+    --bg:          #f3f6fa;
+    --card-bg:     #ffffff;
+    --border:      #d5dde8;
+    --text:        #1e2a38;
+    --muted:       #6b7a8d;
+    --warn-bg:     #fff8f0;
+    --warn-border: #e8703a;
+    --ok-bg:       #f0faf8;
+    --ok-border:   #2e8b7a;
+    --tag-new:     #d94f2b;
+    --tag-change:  #1a6fbc;
+    --gold:        #7d5a00;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 14px;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+  }
+
+  /* ─── HEADER ─── */
+  .page-header {
+    background: linear-gradient(135deg, #0d2640 0%, #1a3a5c 55%, #1e4d7a 100%);
+    color: #fff;
+    padding: 40px 40px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .page-header::before {
+    content: '';
+    position: absolute;
+    top: -50px; right: -50px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.06);
+  }
+  .page-header::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; right: 80px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(232,112,58,0.12);
+  }
+  .header-inner { max-width: 900px; margin: 0 auto; position: relative; }
+  .header-eyebrow {
+    font-size: 11px;
+    letter-spacing: .2em;
+    color: #7fb3d8;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .header-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 24px; height: 2px;
+    background: #7fb3d8;
+  }
+  .page-header h1 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.5;
+    margin-bottom: 14px;
+  }
+  .header-sub {
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 16px;
+  }
+  .header-meta {
+    display: flex; flex-wrap: wrap; gap: 12px;
+    font-size: 12px;
+  }
+  .meta-chip {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 4px 14px;
+    color: rgba(255,255,255,0.88);
+  }
+  .version-badges {
+    display: flex; gap: 10px; margin-top: 16px;
+  }
+  .vbadge {
+    padding: 5px 14px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .04em;
+  }
+  .vbadge-1 { background: #1a6fbc; color: #fff; }
+  .vbadge-2 { background: var(--accent); color: #fff; }
+
+  /* ─── NOTICE ─── */
+  .notice-wrap { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+  .notice-bar {
+    background: #deeefa;
+    border-left: 5px solid #1a7abf;
+    border-radius: 0 6px 6px 0;
+    padding: 12px 18px;
+    margin: 20px 0 0;
+    font-size: 12.5px;
+    color: #1a4a6b;
+    line-height: 1.65;
+  }
+
+  /* ─── LAYOUT ─── */
+  .main { max-width: 900px; margin: 0 auto; padding: 24px 20px 60px; }
+
+  /* ─── TAB NAV ─── */
+  .tab-nav {
+    display: flex;
+    gap: 0;
+    border-bottom: 2px solid var(--border);
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    padding: 10px 22px;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all .18s;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { color: var(--navy); }
+  .tab-btn.active { color: var(--navy); border-bottom-color: var(--navy); }
+  .tab-btn.t1.active { border-bottom-color: #1a6fbc; color: #1a6fbc; }
+  .tab-btn.t2.active { border-bottom-color: var(--accent); color: var(--accent); }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ─── SECTION TITLE ─── */
+  .section-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy);
+    border-bottom: 2px solid var(--navy);
+    padding-bottom: 6px;
+    margin: 38px 0 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-icon {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  /* ─── CARDS (accordion style) ─── */
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 14px;
+    overflow: hidden;
+    box-shadow: 0 1px 5px rgba(0,0,0,0.06);
+    transition: box-shadow .2s;
+  }
+  .card:hover { box-shadow: 0 4px 14px rgba(26,58,92,0.10); }
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 18px;
+    cursor: pointer;
+    user-select: none;
+    transition: background .15s;
+  }
+  .card-header:hover { background: #f7f9fc; }
+  .card-num {
+    background: var(--navy);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 5px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .card-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+    flex: 1;
+    line-height: 1.4;
+  }
+  .chevron {
+    font-size: 11px; color: #bbb;
+    transition: transform .25s;
+    flex-shrink: 0;
+  }
+  .card.open .chevron { transform: rotate(90deg); }
+  .card-body {
+    display: none;
+    padding: 16px 20px 18px;
+    border-top: 2px solid #f0f0ee;
+  }
+  .card.open .card-body { display: block; }
+
+  /* Static cards (no accordion) */
+  .card-static .card-body { display: block; border-top: 2px solid #f0f0ee; }
+  .card-static .card-header { cursor: default; }
+  .card-static .card-header:hover { background: none; }
+
+  /* ─── TAGS / BADGES ─── */
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .tag {
+    font-size: 10.5px; font-weight: 700;
+    padding: 2px 8px; border-radius: 3px;
+    letter-spacing: .04em;
+  }
+  .tag-new    { background: #fde8e2; color: var(--tag-new); }
+  .tag-change { background: #e2edf9; color: var(--tag-change); }
+  .tag-rule   { background: #e8f0e8; color: #2a6a2a; }
+  .tag-care   { background: #f0e8f8; color: #5a2a7a; }
+  .badge {
+    font-size: 10px; padding: 3px 8px;
+    border-radius: 10px; font-weight: 700;
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .badge-red   { background: #fde8e8; color: #b71c1c; border: 1px solid #f5b4b4; }
+  .badge-green { background: #e8f5e9; color: #1b5e20; border: 1px solid #a5d6a7; }
+  .badge-blue  { background: #e3f2fd; color: #0d47a1; border: 1px solid #90caf9; }
+  .badge-amber { background: #fff8e1; color: #7d5a00; border: 1px solid #ffe082; }
+
+  /* ─── Q/A BLOCK ─── */
+  .qa-block {
+    margin-bottom: 18px; padding-bottom: 18px;
+    border-bottom: 1px dashed #e4e4e0;
+  }
+  .qa-block:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+  .q-label {
+    font-size: 10.5px; font-weight: 700;
+    color: #888; letter-spacing: .08em;
+    text-transform: uppercase; margin-bottom: 5px;
+  }
+  .q-text {
+    font-size: 13px; color: #333;
+    margin-bottom: 10px;
+    background: #f8f8f6;
+    padding: 9px 12px;
+    border-radius: 6px;
+    border-left: 3px solid #ccc;
+  }
+  .a-text { font-size: 13.5px; line-height: 1.8; }
+  .a-text strong { color: #b71c1c; }
+  .a-text .ok  { color: #1b5e20; font-weight: 700; }
+  .a-text .ng  { color: #b71c1c; font-weight: 700; }
+
+  /* ─── ANSWER BOX (その2スタイル) ─── */
+  .answer-box {
+    background: var(--ok-bg);
+    border-left: 3px solid var(--ok-border);
+    border-radius: 0 6px 6px 0;
+    padding: 10px 14px;
+    font-size: 13px;
+    margin-top: 8px;
+  }
+  .answer-label {
+    font-size: 11px; font-weight: 700;
+    color: var(--accent2);
+    letter-spacing: .05em;
+    margin-bottom: 4px;
+  }
+
+  /* ─── POINT BOX ─── */
+  .point-box {
+    background: #fffbf0;
+    border: 1px solid #f0d060;
+    border-radius: 7px;
+    padding: 10px 14px;
+    font-size: 12.5px;
+    margin-top: 10px;
+    line-height: 1.7;
+  }
+  .point-box.orange {
+    background: var(--warn-bg);
+    border: 1px dashed var(--warn-border);
+    color: #7a3010;
+  }
+  .point-title, .point-label {
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 11px;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+  }
+  .point-label { color: var(--accent); }
+
+  /* ─── SUMMARY TABLE ─── */
+  .tbl-wrap { overflow-x: auto; margin-top: 12px; border-radius: 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  thead tr { background: var(--navy); }
+  th { padding: 8px 12px; text-align: left; font-weight: 700; color: #fff; white-space: nowrap; font-size: 12px; }
+  td { padding: 8px 12px; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.6; }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: #f8fafc; }
+
+  /* ─── FLOW ─── */
+  .flow { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+  .flow-step { display: flex; align-items: flex-start; gap: 10px; }
+  .step-num {
+    background: var(--navy); color: #fff;
+    border-radius: 50%; width: 22px; height: 22px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700;
+    flex-shrink: 0; margin-top: 2px;
+  }
+  .flow-arrow { text-align: center; font-size: 14px; color: #bbb; padding-left: 11px; }
+  .step-text { font-size: 13px; }
+
+  /* ─── CHECKLIST ─── */
+  .checklist { list-style: none; padding: 0; }
+  .checklist li {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 6px 0; border-bottom: 1px solid #edf0f4;
+    font-size: 13px;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .check-icon {
+    width: 20px; height: 20px;
+    border: 2px solid var(--border);
+    border-radius: 4px;
+    flex-shrink: 0; margin-top: 2px;
+  }
+
+  /* ─── TOC ─── */
+  .toc {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+  }
+  .toc-title {
+    font-size: 11px; font-weight: 700;
+    letter-spacing: .1em; color: var(--muted);
+    text-transform: uppercase; margin-bottom: 10px;
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 24px;
+    list-style: none;
+  }
+  .toc-grid a {
+    text-decoration: none;
+    color: var(--navy); font-size: 12.5px;
+    display: flex; align-items: center; gap: 6px;
+    padding: 3px 0;
+    border-bottom: 1px dashed transparent;
+    transition: border-color .15s;
+  }
+  .toc-grid a:hover { border-bottom-color: var(--navy); }
+  .toc-num {
+    font-size: 10px; font-weight: 700;
+    background: var(--navy); color: #fff;
+    border-radius: 3px; padding: 1px 5px;
+    flex-shrink: 0;
+  }
+
+  /* ─── INFO CARD ─── */
+  .info-card {
+    background: #f0f5fb;
+    border: 1px solid #b8c9de;
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin-bottom: 14px;
+  }
+  .info-title {
+    font-weight: 700; font-size: 13px;
+    color: var(--navy); margin-bottom: 10px;
+  }
+
+  /* ─── FOOTER ─── */
+  .page-footer {
+    background: var(--navy);
+    color: #7fb3d8;
+    font-size: 11px;
+    text-align: center;
+    padding: 20px;
+    line-height: 1.9;
+  }
+
+  /* ─── PRINT ─── */
+  @media print {
+    .tab-nav { display: none; }
+    .tab-panel { display: block !important; }
+    .card-body { display: block !important; }
+    .chevron { display: none; }
+    body { background: #fff; }
+    .card { box-shadow: none; page-break-inside: avoid; }
+    .page-header { background: var(--navy) !important; -webkit-print-color-adjust: exact; }
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 600px) {
+    .page-header { padding: 24px 16px 20px; }
+    .page-header h1 { font-size: 17px; }
+    .toc-grid { grid-template-columns: 1fr; }
+    .tab-btn { padding: 10px 14px; font-size: 12px; }
+    .badge { display: none; }
+    .card-title { font-size: 13px; }
+    .main { padding: 16px 12px 40px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="page-header">
+  <div class="header-inner">
+    <div class="header-eyebrow">令和8年度診療報酬改定 ／ 疑義解釈 統合版</div>
+    <h1>無床診療所 関連ポイント 統合サマリー</h1>
+    <p class="header-sub">出典：厚生労働省保険局医療課 事務連絡「疑義解釈資料の送付について」</p>
+    <div class="header-meta">
+      <span class="meta-chip">📅 施行：令和8年6月1日〜</span>
+      <span class="meta-chip">🏥 対象：無床診療所（外来・在宅）</span>
+      <span class="meta-chip">🏷 佐々木ハートクリニック 院内資料</span>
+    </div>
+    <div class="version-badges">
+      <span class="vbadge vbadge-1">▶ その1 掲載：令和8年3月23日</span>
+      <span class="vbadge vbadge-2">▶ その2 掲載：令和8年4月1日</span>
+    </div>
+  </div>
+</header>
+
+<!-- ===== NOTICE ===== -->
+<div class="notice-wrap">
+  <div class="notice-bar">
+    ⚠️ 本資料は多数ある疑義解釈から<strong>無床診療所に関連する項目のみ</strong>を抽出・編集したものです。病院・有床診療所専用の疑義解釈（入院基本料・DPC・手術等）は含みません。正確な算定・届出の判断は必ず原文の通知・告示を確認してください。
+  </div>
+</div>
+
+<!-- ===== MAIN ===== -->
+<div class="main">
+
+  <!-- TAB NAV -->
+  <nav class="tab-nav" role="tablist">
+    <button class="tab-btn active" onclick="switchTab('all')" id="tab-all">📋 全項目一覧</button>
+    <button class="tab-btn t1" onclick="switchTab('t1')" id="tab-t1">🔵 疑義解釈 その1</button>
+    <button class="tab-btn t2" onclick="switchTab('t2')" id="tab-t2">🟠 疑義解釈 その2</button>
+    <button class="tab-btn" onclick="switchTab('check')" id="tab-check">✅ 確認チェックリスト</button>
+  </nav>
+
+
+  <!-- ==================== TAB: ALL ==================== -->
+  <div class="tab-panel active" id="panel-all">
+    <div class="info-card">
+      <div class="info-title">📊 収録内容一覧（無床診療所関連）</div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>区分</th><th>No.</th><th>トピック</th><th>出典</th><th>重要度</th></tr></thead>
+          <tbody>
+            <tr><td>初再診料</td><td>問1・2</td><td>抗菌薬適正使用体制加算（J-SIPHE届出）</td><td>その1</td><td>★★★</td></tr>
+            <tr><td>初再診料加算</td><td>問3</td><td>電子的診療情報連携体制整備加算（再届出必要）</td><td>その1</td><td>★★★</td></tr>
+            <tr><td>外来加算</td><td>問4・5</td><td>外来データ提出加算 ／ 充実管理加算届出手続き</td><td>その1</td><td>★★</td></tr>
+            <tr><td>医学管理</td><td>問33・34</td><td>生活習慣病管理料（Ⅰ・Ⅱ）日常運用</td><td>その1</td><td>★★</td></tr>
+            <tr><td>在宅</td><td>問36</td><td>訪問看護指示書の郵送代負担</td><td>その1</td><td>★</td></tr>
+            <tr><td>投薬</td><td>問37</td><td>処方箋料 ／ 院内外混在時の算定</td><td>その1</td><td>★★</td></tr>
+            <tr><td>評価料</td><td>看ベ問1・2</td><td>外来・在宅ベースアップ評価料（届出・運用）</td><td>その1</td><td>★★★</td></tr>
+            <tr><td>訪問看護</td><td>訪看問4・5</td><td>別表第7・第8の疾病等</td><td>その1</td><td>★★</td></tr>
+            <tr><td>医学管理</td><td>問54〜58</td><td>心不全再入院予防継続管理料（新設）</td><td>その2</td><td>★★★</td></tr>
+            <tr><td>在宅</td><td>問88〜92</td><td>在宅療養支援診療所の往診体制・文書要件</td><td>その2</td><td>★★★</td></tr>
+            <tr><td>投薬</td><td>問65・66</td><td>処方料・処方箋料（在宅自己注射薬）</td><td>その2</td><td>★★</td></tr>
+            <tr><td>医学管理</td><td>問61</td><td>退院後訪問栄養食事指導料の同日算定</td><td>その2</td><td>★★</td></tr>
+            <tr><td>医学管理</td><td>問60</td><td>遠隔連携診療料（指定難病）受給者証不要</td><td>その2</td><td>★★</td></tr>
+            <tr><td>評価料</td><td>別添2 問1〜7</td><td>ベースアップ評価料（詳細・2科目算定等）</td><td>その2</td><td>★★★</td></tr>
+            <tr><td>加算（参考）</td><td>問37</td><td>地域支援・外来医薬品供給対応体制加算</td><td>その2</td><td>★</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ==================== TAB: その1 ==================== -->
+  <div class="tab-panel" id="panel-t1">
+
+    <div class="toc">
+      <div class="toc-title">目次 — 疑義解釈 その1</div>
+      <ul class="toc-grid">
+        <li><a href="#t1s1"><span class="toc-num">問1・2</span>抗菌薬適正使用体制加算</a></li>
+        <li><a href="#t1s2"><span class="toc-num">問3</span>電子的診療情報連携体制整備加算</a></li>
+        <li><a href="#t1s3"><span class="toc-num">問4・5</span>外来データ提出加算 / 充実管理加算</a></li>
+        <li><a href="#t1s4"><span class="toc-num">問33・34</span>生活習慣病管理料（Ⅰ・Ⅱ）</a></li>
+        <li><a href="#t1s5"><span class="toc-num">問36</span>訪問看護指示書の郵送代</a></li>
+        <li><a href="#t1s6"><span class="toc-num">問37</span>処方箋料 / 院内外混在算定</a></li>
+        <li><a href="#t1s7"><span class="toc-num">看ベ問1・2</span>ベースアップ評価料</a></li>
+        <li><a href="#t1s8"><span class="toc-num">訪看問4・5</span>別表第7・第8の疾病等</a></li>
+      </ul>
+    </div>
+
+    <!-- 1. 抗菌薬 -->
+    <div class="card open" id="t1s1">
+      <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+        <span class="card-num">問1・2</span>
+        <span class="card-title">抗菌薬適正使用体制加算（初診料 注14 ／ 再診料 注18）</span>
+        <span class="badge badge-red">届出必要</span>
+        <span class="chevron">▶</span>
+      </div>
+      <div class="card-body">
+        <div class="qa-block">
+          <div class="q-label">Question 1</div>
+          <div class="q-text">Access抗菌薬使用比率60%以上（または上位30%以内）という施設基準を、どうやって確認・証明すればよいか？</div>
+          <div class="a-text">
+            <strong>診療所版J-SIPHE</strong>（https://oascis.ncgm.go.jp）に四半期ごとにデータを提出すると、Access抗菌薬の使用割合とパーセンタイル順位が返却されます。基準を満たしていれば、<strong>その証明書を添付して届出</strong>を行います。<br><br>
+            ⚠️ 対象期間中の<strong>抗菌薬処方件数が30件以上</strong>ある場合のみ集計対象となります。
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr><th>回</th><th>データ受付期限</th><th>提出データの対象期間</th><th>結果返却時期</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1回目</td><td>2026年4月30日</td><td>2025年10月〜2026年3月</td><td>2026年5月中旬</td></tr>
+                <tr><td>2回目</td><td>2026年7月31日</td><td>2026年1月〜6月分</td><td>2026年8月中旬</td></tr>
+                <tr><td>3回目</td><td>2026年10月31日</td><td>2026年4月〜9月分</td><td>2026年11月中旬</td></tr>
+                <tr><td>4回目</td><td>2027年1月31日</td><td>2026年7月〜12月分</td><td>2027年2月中旬</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="qa-block">
+          <div class="q-label">Question 2</div>
+          <div class="q-text">Access抗菌薬の使用比率は具体的にどのように計算されるか？</div>
+          <div class="a-text">
+            計算方法の詳細は診療所版J-SIPHEのホームページを確認してください。<br>
+            <span style="color:#0d47a1;">→ https://oascis.ncgm.go.jp/manual/glossary</span><br><br>
+            ⚠️ <strong>令和8年10月以降（第3回目〜）の変更点：</strong><br>
+            マクロライド・フルオロキノロン・テトラサイクリン・ST合剤については、<strong>14日以上の処方は一律14日分とみなして集計</strong>されます。また、<strong>リファキシミンは集計から除外</strong>されます。
+          </div>
+          <div class="point-box">
+            <div class="point-title">📌 事務ポイント</div>
+            届出を目指す場合、まず診療所版J-SIPHEへの登録・データ提出が必要です。結果（証明書）が発行されてから届出を行う流れです。1回目の受付期限は2026年4月30日です。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. 電子的診療情報連携 -->
+    <div class="card" id="t1s2">
+      <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+        <span class="card-num">問3</span>
+        <span class="card-title">電子的診療情報連携体制整備加算</span>
+        <span class="badge badge-red">再届出必要</span>
+        <span class="chevron">▶</span>
+      </div>
+      <div class="card-body">
+        <div class="qa-block">
+          <div class="q-label">Question</div>
+          <div class="q-text">令和8年5月31日時点で「医療DX推進体制整備加算」を届け出ていた医療機関は、6月1日以降に新加算を自動的に算定できるか？</div>
+          <div class="a-text">
+            <span class="ng">❌ できません。改めて届出が必要です。</span><br><br>
+            旧加算（医療DX推進体制整備加算）の届出をしていても、6月1日以降に新加算（電子的診療情報連携体制整備加算）を算定するには、<strong>新たに施設基準の届出を行う必要があります。</strong>
+          </div>
+          <div class="point-box">
+            <div class="point-title">📌 事務ポイント</div>
+            旧加算と新加算は別のものです。6月1日からの算定漏れ・未届出に注意してください。届出の準備を早めに行いましょう。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. 外来データ提出加算 -->
+    <div class="card" id="t1s3">
+      <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+        <span class="card-num">問4・5</span>
+        <span class="card-title">外来データ提出加算 ／ 充実管理加算（生活習慣病管理料）</span>
+        <span class="badge badge-blue">手続き確認</span>
+        <span class="chevron">▶</span>
+      </div>
+      <div class="card-body">
+        <div class="qa-block">
+          <div class="q-label">Question 4</div>
+          <div class="q-text">充実管理加算の届出済み医療機関が外来データ提出加算を新たに届け出る場合、様式7の10の再提出は必要か？</div>
+          <div class="a-text">
+            <strong>様式7の10の届出が必要です。</strong><br>
+            ただし、充実管理加算の届出済み医療機関については、届出期限後の直近の外来試行データ作成対象月のデータをもって「外来試行データ」に代えることができます。
+          </div>
+        </div>
+        <div class="qa-block">
+          <div class="q-label">Question 5</div>
+          <div class="q-text">外来データ提出加算を新たに算定するための手続きの流れは？</div>
+          <div class="flow">
+            <div class="flow-step"><div class="step-num">①</div><div class="step-text"><strong>令和8年11月20日まで</strong>に様式7の10を届出</div></div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-step"><div class="step-num">②</div><div class="step-text">試行データ提出実績が認められた旨の事務連絡を厚労省保険局医療課から受領</div></div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-step"><div class="step-num">③</div><div class="step-text"><strong>令和9年4月1日まで</strong>に様式7の11を届出</div></div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-step"><div class="step-num">④</div><div class="step-text"><strong>令和9年4月から</strong>算定可能</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. 生活習慣病管理料 -->
+    <div class="card" id="t1s4">
+      <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+        <span class="card-num">問33・34</span>
+        <span class="card-title">生活習慣病管理料（Ⅰ・Ⅱ）</span>
+        <span class="badge badge-green">日常運用</span>
+        <span class="chevron">▶</span>
+      </div>
+      <div class="card-body">
+        <div class="qa-block">
+          <div class="q-label">Question 33</div>
+          <div class="q-text">患者の都合により次回受診日が確定しない場合、どのように対応すればよいか？</div>
+          <div class="a-text">
+            日付が確定しない場合でも、<strong>「次回受診が必要な時期について患者に十分な指導を行うこと」</strong>が求められます。予約・受診日付の確定は必須ではありませんが、<strong>必要な受診時期の説明・指導は必須</strong>です。
+          </div>
+          <div class="point-box">
+            <div class="point-title">📌 事務ポイント</div>
+            「次回はいつ頃来院が必要か」を患者に説明し、診療録に記録しておくことが重要です。
+          </div>
+        </div>
+        <div class="qa-block">
+          <div class="q-label">Question 34</div>
+          <div class="q-text">生活習慣病管理料（Ⅰ）で、他院・健診等の血液検査結果を参照できる場合、院内での検査を省略できるか？</div>
+          <div class="a-text">
+            <span class="ok">✅ できます。特定健康診査等の健康診断結果も含まれます。</span><br><br>
+            ただし、<strong>当該検査結果を診療録に記載すること</strong>が必要です。
+          </div>
+          <div class="point-box">
+            <div class="point-title">📌 事務ポイント</div>
+            受診時に「健診結果はお持ちですか？」と確認する声かけが有効です。持参いただいた結果コピーを診療録に添付、または数値を記録してください。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. 訪問看護指示料 -->
+    <div class="card" id="t1s5">
+      <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+        <span class="card-num">問36</span>
+        <span class="card-title">訪問看護指示料 ／ 訪問看護指示書の郵送代</span>
+        <span class="badge badge-green">運用確認</span>
+        <span class="chevron">▶</span>
+      </div>
+      <div class="card-body">
+        <div class="qa-block">
+          <div class="q-label">Question</div>
+          <div class="q-text">訪問看護指示書を郵送する際の郵送代は、誰が負担するのか？</div>
+          <div class="a-text">
+            <strong>訪問看護指示書を交付する医療機関（＝当院）が負担します。</strong><br>
+            患者・訪問看護ステーション側に費用を請求することはできません。
+          </div>
+          <div class="point-box">
+            <div class="point-title">📌 事務ポイント</div>
+            郵送費用は診療所の経費として処理します。FAX送付や電子送付（医療連携システム等）が可能な場合はそちらを活用するとコスト削減になります。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. 処方箋料 -->
+    <div class="card" id="t1s6">
+      <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+        <span class="card-num">問37</span>
+        <span class="card-title">処方箋料 ／ 同一日の院内・院外投薬混在時の算定</span>
+        <span class="badge badge-blue">算定確認</span>
+        <span class="chevron">▶</span>
+      </div>
+      <div class="card-body">
+        <div class="qa-block">
+          <div class="q-label">Question</div>
+          <div class="q-text">同一日に院内投薬と院外処方箋を混在させた場合、小児科外来診療料・小児かかりつけ診療料・在宅がん医療総合診療料の算定はどうなる？</div>
+          <div class="a-text">
+            これらの診療料は<strong>「処方箋を交付する場合」として算定します。</strong><br><br>
+            院内・院外を同一日に混在させることは<strong>原則禁止</strong>です。緊急やむを得ない場合のみ認められます。その際は：
+            <ul style="margin-top:8px; padding-left:18px; font-size:13px; line-height:1.8;">
+              <li>調剤料・処方料は算定しない</li>
+              <li>院内投薬分は薬剤料と処方箋料を算定</li>
+              <li>レセプト摘要欄にその日付と理由を記載</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. ベースアップ評価料（その1） -->
+    <div class="card" id="t1s7">
+      <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+        <span class="card-num">看ベ 問1・2</span>
+        <span class="card-title">外来・在宅ベースアップ評価料（Ⅰ・Ⅱ）</span>
+        <span class="badge badge-amber">届出・運用確認</span>
+        <span class="chevron">▶</span>
+      </div>
+      <div class="card-body">
+        <div class="qa-block">
+          <div class="q-label">Question 1</div>
+          <div class="q-text">令和8年3月31日時点で届け出ていた施設と、4月以降に新規算定する施設で扱いが違うか？</div>
+          <div class="a-text">
+            <strong>違います。</strong><br>
+            令和8年4月以降に算定を開始する医療機関は、一部の経過措置的な施設基準（注5・注6等）の対象に<strong>含まれません。</strong><br>
+            <strong>令和8年3月31日時点で届け出ていた医療機関のみ</strong>が対象となります。
+          </div>
+        </div>
+        <div class="qa-block">
+          <div class="q-label">Question 2</div>
+          <div class="q-text">派遣職員もベースアップ評価料の対象職員に含められるか？</div>
+          <div class="a-text">
+            <span class="ok">✅ 以下の条件を満たす場合に限り含めることができます：</span>
+            <ul style="margin-top:8px; padding-left:18px; font-size:13px; line-height:1.9;">
+              <li>派遣元と相談・協力の上、直接雇用職員と<strong>同程度以上の賃金改善</strong>を行う</li>
+              <li>区分計算に当該派遣職員を含めて計算する</li>
+              <li>賃金改善実績報告書・中間報告書に派遣職員分を含めて作成・提出する</li>
+            </ul>
+            <br>
+            <span class="ng">❌ 業務委託（請負）職員は対象外です。</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. 訪問看護別表 -->
+    <div class="card" id="t1s8">
+      <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+        <span class="card-num">訪看 問4・5</span>
+        <span class="card-title">訪問看護療養費 ／ 別表第7・第8の疾病等</span>
+        <span class="badge badge-blue">在宅医療関連</span>
+        <span class="chevron">▶</span>
+      </div>
+      <div class="card-body">
+        <div class="qa-block">
+          <div class="q-label">Question 4</div>
+          <div class="q-text">「視神経脊髄炎」は別表第7の「多発性硬化症」に該当するか？「多巣性運動ニューロパチー」は「慢性炎症性脱髄性多発神経炎」に該当するか？</div>
+          <div class="a-text">
+            <span class="ok">✅ いずれも該当します。</span><br>
+            → 訪問看護指示書への記載・頻回訪問指示等の対応が可能です。
+          </div>
+        </div>
+        <div class="qa-block">
+          <div class="q-label">Question 5</div>
+          <div class="q-text">別表第8に新たに追加された「在宅難治性皮膚疾患処置指導管理を受けている状態」とは？</div>
+          <div class="a-text">
+            <strong>C114 在宅難治性皮膚疾患処置指導管理料を現に算定している患者</strong>が該当します。<br><br>
+            <span class="ng">❌ 単に難治性の皮膚病変を有するだけでは該当しません。</span><br>
+            当該管理料を実際に算定していることが要件です。
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /panel-t1 -->
+
+
+  <!-- ==================== TAB: その2 ==================== -->
+  <div class="tab-panel" id="panel-t2">
+
+    <div class="toc">
+      <div class="toc-title">目次 — 疑義解釈 その2</div>
+      <ul class="toc-grid">
+        <li><a href="#t2s1"><span class="toc-num">問54〜58</span>心不全再入院予防継続管理料</a></li>
+        <li><a href="#t2s2"><span class="toc-num">問88〜92</span>在宅療養支援診療所の往診体制</a></li>
+        <li><a href="#t2s3"><span class="toc-num">問65・66</span>処方料・処方箋料（在宅自己注射薬）</a></li>
+        <li><a href="#t2s4"><span class="toc-num">問61</span>退院後訪問栄養食事指導料</a></li>
+        <li><a href="#t2s5"><span class="toc-num">問60</span>遠隔連携診療料（指定難病）</a></li>
+        <li><a href="#t2s6"><span class="toc-num">別添2 問1〜7</span>ベースアップ評価料（詳細）</a></li>
+        <li><a href="#t2s7"><span class="toc-num">問37</span>地域支援・医薬品供給対応体制加算</a></li>
+      </ul>
+    </div>
+
+    <!-- ① 心不全再入院予防継続管理料 -->
+    <div class="section-title" id="t2s1">
+      <div class="section-icon">①</div>心不全再入院予防継続管理料（外来・在宅関連）
+    </div>
+
+    <div class="card">
+      <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+        <span class="card-num">問54</span>
+        <span class="card-title">「関係学会より示されているガイドライン」とは何を指すのか？</span>
+        <span class="badge badge-red">新設項目</span>
+        <span class="chevron">▶</span>
+      </div>
+      <div class="card-body">
+        <div class="tags"><span class="tag tag-new">新設項目</span><span class="tag tag-rule">算定要件</span></div>
+        <div class="answer-box">
+          <div class="answer-label">▶ 答え</div>
+          現時点では、<strong>日本循環器学会および日本心不全学会の「心不全診療ガイドライン」</strong>を指します。
+        </div>
+        <div class="point-box orange">
+          <div class="point-label">🏥 当院への影響</div>
+          佐々木ハートクリニックは心不全を主要専門分野としており、本管理料の届出・算定に直結します。療養指導の根拠ガイドラインを確認しておきましょう。
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+        <span class="card-num">問55</span>
+        <span class="card-title">管理料1・2の届出をしている施設が、管理料3を届け出ることはできるか？</span>
+        <span class="chevron">▶</span>
+      </div>
+      <div class="card-body">
+        <div class="tags"><span class="tag tag-rule">届出</span></div>
+        <div class="answer-box">
+          <div class="answer-label">▶ 答え</div>
+          <strong>届け出ることはできません。</strong>管理料1・2と管理料3は排他的な関係です。
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+        <span class="card-num">問57</span>
+        <span class="card-title">施設基準にある医師・看護師等の「経験」は、複数施設での経験を合算できるか？</span>
+        <span class="chevron">▶</span>
+      </div>
+      <div class="card-body">
+        <div class="tags"><span class="tag tag-rule">施設基準</span></div>
+        <div class="answer-box">
+          <div class="answer-label">▶ 答え</div>
+          <strong>合算することができます。</strong>過去に勤務した複数の施設での経験を通算して要件を満たすことが可能です。
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+        <span class="card-num">問58</span>
+        <span class="card-title">管理料1・2の施設基準にある「心不全の予防指導に係る適切な研修」とは？</span>
+        <span class="badge badge-red">施設基準</span>
+        <span class="chevron">▶</span>
+      </div>
+      <div class="card-body">
+        <div class="tags"><span class="tag tag-rule">施設基準</span><span class="tag tag-change">重要</span></div>
+        <div class="answer-box">
+          <div class="answer-label">▶ 認められる研修（現時点）</div>
+          <ul style="padding-left:1.2em;margin-top:4px;font-size:13px;line-height:2;">
+            <li>日本看護協会 認定看護師教育課程「慢性心不全看護」「心不全看護」</li>
+            <li>日本循環器学会「心不全療養指導士」</li>
+            <li>上記に加え、<strong>7時間以上</strong>の要件（慢性心不全知識・実習含む）を満たす医療関係団体主催の研修</li>
+          </ul>
+        </div>
+        <div class="point-box orange">
+          <div class="point-label">🏥 当院への影響</div>
+          スタッフの研修受講状況を確認し、該当する認定・修了証を保管しておくことが届出時に必要になります。
+        </div>
+      </div>
+    </div>
+
+    <!-- ② 在宅療養支援診療所 -->
+    <div class="section-title" id="t2s2">
+      <div class="section-icon">②</div>在宅療養支援診療所の往診体制・文書要件
+    </div>
+
+    <div class="card">
+      <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+        <span class="card-num">問88</span>
+        <span class="card-title">往診担当医の氏名を患家に提供する際、氏名を伏せてもよいか？</span>
+        <span class="badge badge-red">要件強化</span>
+        <span class="chevron">▶</span>
+      </div>
+      <div class="card-body">
+        <div class="tags"><span class="tag tag-rule">在宅支援診療所</span><span class="tag tag-change">強化</span></div>
+        <div class="answer-box">
+          <div class="answer-label">▶ 答え</div>
+          <strong>不可。</strong>往診担当医の氏名は必ず文書で患家に提供しなければなりません。また、当該医療機関と雇用契約のない医師を文書に掲載することも認められません。
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+        <span class="card-num">問89・90</span>
+        <span class="card-title">「やむを得ない事由」により事前に氏名を知らせていない往診医が往診する場合の条件は？</span>
+        <span class="chevron">▶</span>
+      </div>
+      <div class="card-body">
+        <div class="tags"><span class="tag tag-rule">在宅支援診療所</span></div>
+        <div class="answer-box">
+          <div class="answer-label">▶ 事前面談が必要</div>
+          往診日<strong>前日以前に</strong>、当該医療機関に直接訪問し常勤医師と<strong>対面</strong>または<strong>カンファレンスへの対面出席</strong>により面談が必要です。
+          <div style="margin-top:8px;font-size:12.5px;font-weight:700;color:var(--navy);">共有すべき情報の主な内容：</div>
+          <ul style="padding-left:1.2em;margin-top:4px;font-size:12.5px;line-height:1.9;">
+            <li>訪問診療中の患者の診療情報・今後の方針（急変リスク患者を特に詳細に）</li>
+            <li>緊急時の入院先医療機関連絡先など地域特有の情報</li>
+            <li>電子カルテ操作方法・物品（医療材料）の使用方法</li>
+          </ul>
+        </div>
+        <div class="point-box orange">
+          <div class="point-label">📋 実務ポイント</div>
+          氏名未提供の往診医が常時1人を超えないよう管理が必要です。面談記録も保管しておきましょう。
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+        <span class="card-num">問91</span>
+        <span class="card-title">患家に文書で氏名を提供している往診担当医にも事前面談が必要なケースはあるか？</span>
+        <span class="chevron">▶</span>
+      </div>
+      <div class="card-body">
+        <div class="tags"><span class="tag tag-rule">在宅支援診療所</span></div>
+        <div class="answer-box">
+          <div class="answer-label">▶ 答え</div>
+          当該診療所で日常的に訪問診療に従事していない医師や、同一診療所内で日常的な対話がない医師が往診担当になる場合は、<strong>事前面談が必要</strong>です。内容は問89・90と同様です。
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+        <span class="card-num">問92（連携型）</span>
+        <span class="card-title">連携型機能強化型在宅支援診療所で「往診10回以上の経験がある往診医」が担当する場合の診療方針共有の内容は？</span>
+        <span class="chevron">▶</span>
+      </div>
+      <div class="card-body">
+        <div class="tags"><span class="tag tag-rule">連携型在宅支援</span></div>
+        <div class="answer-box">
+          <div class="answer-label">▶ 答え</div>
+          問89・90と同一内容（患者の診療情報・地域の緊急体制・電子カルテ操作方法等）を共有することが求められます。
+        </div>
+      </div>
+    </div>
+
+    <!-- ③ 処方料・処方箋料（在宅自己注射薬） -->
+    <div class="section-title" id="t2s3">
+      <div class="section-icon">③</div>処方料・処方箋料（在宅での自己注射薬）
+    </div>
+
+    <div class="card">
+      <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+        <span class="card-num">問65</span>
+        <span class="card-title">在宅自己注射薬のみを院内処方した場合、調剤料・処方料・薬剤料・調剤技術基本料は算定できるか？</span>
+        <span class="chevron">▶</span>
+      </div>
+      <div class="card-body">
+        <div class="tags"><span class="tag tag-rule">投薬・在宅</span></div>
+        <div class="answer-box">
+          <div class="answer-label">▶ 答え（院内処方の場合）</div>
+          <strong>当該薬剤のみの場合は算定不可。</strong>費用は「C200 薬剤」として算定します。<br>
+          ただし、他の薬剤と併せて処方する場合はそれぞれの算定要件に従い別途算定できます。
+        </div>
+        <div class="point-box orange">
+          <div class="point-label">📋 実務ポイント（算定ミス注意）</div>
+          インスリン等の自己注射薬のみを院内処方する場合、処方料や薬剤料をF100・F200で誤算定しないよう注意が必要です。C200での算定が正しい処理です。
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+        <span class="card-num">問66</span>
+        <span class="card-title">在宅自己注射薬を院外処方箋で交付する場合、F400 処方箋料は算定できるか？</span>
+        <span class="chevron">▶</span>
+      </div>
+      <div class="card-body">
+        <div class="tags"><span class="tag tag-rule">投薬・在宅</span></div>
+        <div class="answer-box">
+          <div class="answer-label">▶ 答え</div>
+          在宅時医学総合管理料等（投薬が所定点数に含まれる管理料）を算定している場合を除き、<strong>処方箋料（F400）は算定可能</strong>です。<br>
+          ただし、注射器・注射針のみを処方箋により投与することは認められません。
+        </div>
+      </div>
+    </div>
+
+    <!-- ④ 退院後訪問栄養食事指導料 -->
+    <div class="section-title" id="t2s4">
+      <div class="section-icon">④</div>退院後訪問栄養食事指導料の同日算定
+    </div>
+
+    <div class="card">
+      <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+        <span class="card-num">問61</span>
+        <span class="card-title">退院後訪問栄養食事指導料は、退院後訪問指導料や訪問看護・指導料と同日に算定できるか？</span>
+        <span class="chevron">▶</span>
+      </div>
+      <div class="card-body">
+        <div class="tags"><span class="tag tag-rule">医学管理・在宅</span></div>
+        <div class="answer-box">
+          <div class="answer-label">▶ 答え</div>
+          各指導料に規定する指導等の<strong>時間が重複しない場合は算定できます。</strong><br>
+          （管理栄養士が看護師に同行して患家を訪問する場合が想定されています）
+        </div>
+        <div class="point-box orange">
+          <div class="point-label">📋 実務ポイント</div>
+          同日算定する場合は、それぞれの指導時間が明確に区別できるよう診療録・記録に指導時刻を記載しておきましょう。
+        </div>
+      </div>
+    </div>
+
+    <!-- ⑤ 遠隔連携診療料 -->
+    <div class="section-title" id="t2s5">
+      <div class="section-icon">⑤</div>遠隔連携診療料（指定難病）
+    </div>
+
+    <div class="card">
+      <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+        <span class="card-num">問60</span>
+        <span class="card-title">遠隔連携診療料の対象「指定難病の患者」は医療受給者証の交付が必要か？</span>
+        <span class="chevron">▶</span>
+      </div>
+      <div class="card-body">
+        <div class="tags"><span class="tag tag-change">要件緩和</span><span class="tag tag-rule">算定要件</span></div>
+        <div class="answer-box">
+          <div class="answer-label">▶ 答え</div>
+          <strong>医療受給者証の交付の有無にかかわらず</strong>、指定難病と診断されていれば対象となります。
+        </div>
+        <div class="point-box orange">
+          <div class="point-label">📋 実務ポイント</div>
+          申請中・認定待ちの患者であっても「指定難病と診断されている」事実があれば算定対象になります。診断の記録（診断書の写し等）を確認・保管しておきましょう。
+        </div>
+      </div>
+    </div>
+
+    <!-- ⑥ ベースアップ評価料（その2詳細） -->
+    <div class="section-title" id="t2s6">
+      <div class="section-icon">⑥</div>ベースアップ評価料（外来・在宅）— 詳細
+    </div>
+
+    <div class="card">
+      <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+        <span class="card-num">別添2 問1</span>
+        <span class="card-title">令和8年4月以降に算定を開始する施設は「3月31日時点で届出していた」施設の特例対象に含まれるか？</span>
+        <span class="chevron">▶</span>
+      </div>
+      <div class="card-body">
+        <div class="tags"><span class="tag tag-rule">届出・経過措置</span></div>
+        <div class="answer-box">
+          <div class="answer-label">▶ 答え</div>
+          <strong>含まれません。</strong>令和8年3月31日時点で当該評価料を算定している必要があります。同年4月以降に算定を開始する施設は特例の対象外です。
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+        <span class="card-num">別添2 問4</span>
+        <span class="card-title">外来・在宅ベースアップ評価料（Ⅰ）（Ⅱ）から「1日につき」という文言が削除された理由は？</span>
+        <span class="chevron">▶</span>
+      </div>
+      <div class="card-body">
+        <div class="tags"><span class="tag tag-change">改定ポイント</span></div>
+        <div class="answer-box">
+          <div class="answer-label">▶ 答え</div>
+          同一日に同一保険医療機関内で<strong>複数の診療科を受診した場合の2科目</strong>にも算定可能とするためです。<br>
+          （従来は1日につき1回の算定でしたが、2科目受診の場合も算定できるよう改定されました）
+        </div>
+        <div class="point-box orange">
+          <div class="point-label">📋 実務ポイント</div>
+          同日に再診料「注3」・外来診療料「注5」で2科目を算定している患者にも、外来ベースアップ評価料（Ⅰ）（Ⅱ）が2科目それぞれ算定できるようになりました。レセプト点検時に確認を。
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+        <span class="card-num">別添2 問5</span>
+        <span class="card-title">ベースアップ評価料の賃金改善は算定開始月から必要か？</span>
+        <span class="chevron">▶</span>
+      </div>
+      <div class="card-body">
+        <div class="tags"><span class="tag tag-rule">算定要件</span></div>
+        <div class="answer-box">
+          <div class="answer-label">▶ 答え</div>
+          <strong>原則として算定開始月から賃金改善を実施</strong>し、算定する月は継続することが必要です。<br>
+          ただし、条例改正等やむを得ない理由がある場合は、同一年度末までに遡及して改善した場合に限り認められます。
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+        <span class="card-num">別添2 問6</span>
+        <span class="card-title">令和8年度・9年度はベースアップ評価料の収入を翌年度に繰り越せるか？</span>
+        <span class="chevron">▶</span>
+      </div>
+      <div class="card-body">
+        <div class="tags"><span class="tag tag-change">改定ポイント</span></div>
+        <div class="answer-box">
+          <div class="answer-label">▶ 答え</div>
+          令和8年6月〜令和9年5月に得られた収入は、<strong>原則として令和9年5月までの賃金改善に用いる必要</strong>があります。段階的引き上げが措置されているため、繰り越し要件は基本的に削除されました。<br>
+          患者数等の変動でやむを得ず残余が生じた場合のみ、8月の実績報告書提出までに充当可能です。
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+        <span class="card-num">別添2 問7</span>
+        <span class="card-title">ベースアップ評価料を算定しても3.2%のベースアップを達成できない場合も算定できるか？</span>
+        <span class="chevron">▶</span>
+      </div>
+      <div class="card-body">
+        <div class="tags"><span class="tag tag-rule">算定要件</span></div>
+        <div class="answer-box">
+          <div class="answer-label">▶ 答え</div>
+          <strong>算定できます。</strong>ただし、得られた収入は全て対象職員の<strong>基本給または毎月支払われる手当の引き上げ</strong>（および賞与・時間外手当・法定福利費等の増加分）に用いる必要があります。
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+        <span class="card-num">別添2 問2・3</span>
+        <span class="card-title">派遣職員もベースアップ評価料の対象職員に含まれるか？また、新設施設の届出に必要な給与支払い実績は？</span>
+        <span class="chevron">▶</span>
+      </div>
+      <div class="card-body">
+        <div class="tags"><span class="tag tag-change">実務</span></div>
+        <div class="answer-box">
+          <div class="answer-label">▶ 答え（派遣職員）</div>
+          一定の要件（派遣元と協議の上で同程度の賃金改善等）を満たす場合に限り<strong>派遣職員も対象</strong>に含められます。業務委託職員（請負）は対象外です。
+          <div style="margin-top:10px;">
+            <div style="font-weight:700;font-size:12.5px;color:var(--navy);">▶ 新設施設の給与支払い実績（届出前に必要な月数）</div>
+            <ul style="padding-left:1.2em;margin-top:4px;font-size:12.5px;line-height:2;">
+              <li>外来・在宅ベースアップ評価料（Ⅰ）→ 届出前<strong>1ヶ月分</strong></li>
+              <li>外来・在宅ベースアップ評価料（Ⅱ）→ 届出前<strong>3ヶ月分</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ⑦ 地域支援・医薬品供給対応体制加算 -->
+    <div class="section-title" id="t2s7">
+      <div class="section-icon">⑦</div>地域支援・外来医薬品供給対応体制加算（参考）
+    </div>
+
+    <div class="card">
+      <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+        <span class="card-num">問37</span>
+        <span class="card-title">地域支援・外来医薬品供給対応体制加算の「単品単価交渉」とは何を指すか？</span>
+        <span class="badge badge-red">新設</span>
+        <span class="chevron">▶</span>
+      </div>
+      <div class="card-body">
+        <div class="tags"><span class="tag tag-new">新設</span><span class="tag tag-rule">施設基準</span></div>
+        <div class="answer-box">
+          <div class="answer-label">▶ 答え</div>
+          地域差や取引条件を踏まえ、<strong>取引先と個別品目ごとに取引価格を決める交渉</strong>を指します。<br>
+          <strong>該当しない交渉の例：</strong>
+          <ul style="padding-left:1.2em;margin-top:4px;font-size:12.5px;line-height:1.9;">
+            <li>総価値引率を用いた交渉（総価交渉）</li>
+            <li>全国最低価格等のベンチマークを一方的に使った交渉</li>
+            <li>地域差・取引条件を考慮しない一括価格交渉</li>
+          </ul>
+        </div>
+        <div class="point-box orange">
+          <div class="point-label">📋 実務ポイント</div>
+          外来での診療に関わる加算です。卸業者との契約内容・交渉方法が施設基準に影響する可能性があります。院長・事務長に確認を。
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /panel-t2 -->
+
+
+  <!-- ==================== TAB: チェックリスト ==================== -->
+  <div class="tab-panel" id="panel-check">
+
+    <div class="card card-static" style="background:#f0faf8;border-color:var(--ok-border);">
+      <div class="card-header">
+        <div class="section-icon" style="background:var(--accent2);">✓</div>
+        <span class="card-title" style="font-family:'Noto Serif JP',serif;">医療事務 確認チェックリスト（令和8年6月施行対応）</span>
+      </div>
+      <div class="card-body" style="border-top-color:#c8e8e0;">
+        <p style="font-size:12.5px;color:var(--muted);margin-bottom:14px;">令和8年6月1日施行に向けて、当院で確認・対応が必要な事項をまとめました。</p>
+
+        <p style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:6px;">【届出・施設基準関連】</p>
+        <ul class="checklist">
+          <li><span class="check-icon"></span><span>電子的診療情報連携体制整備加算 — 旧加算と別物のため<strong>再届出が必要</strong>。6月1日施行分、早めに準備</span></li>
+          <li><span class="check-icon"></span><span>抗菌薬適正使用体制加算 — J-SIPHEへの登録・データ提出・証明書取得の流れを確認（1回目期限：2026年4月30日）</span></li>
+          <li><span class="check-icon"></span><span>心不全再入院予防継続管理料 — 届出区分（1〜3のどれが対象か）および必要な研修修了証の確認</span></li>
+          <li><span class="check-icon"></span><span>外来データ提出加算 — 充実管理加算届出済みの場合、様式7の10の届出と手続き期限（11月20日）を確認</span></li>
+          <li><span class="check-icon"></span><span>ベースアップ評価料 — 令和8年3月31日時点での届出有無を確認（経過措置の対象判定に影響）</span></li>
+        </ul>
+
+        <p style="font-size:12px;font-weight:700;color:var(--navy);margin-top:16px;margin-bottom:6px;">【在宅・訪問看護関連】</p>
+        <ul class="checklist">
+          <li><span class="check-icon"></span><span>在宅療養支援診療所の往診担当医一覧を更新し、患家へ文書提供している内容を確認</span></li>
+          <li><span class="check-icon"></span><span>やむを得ず氏名未提供の往診医がいる場合、事前面談記録を整備・保管しているか確認</span></li>
+          <li><span class="check-icon"></span><span>在宅自己注射薬（インスリン等）のみ院内処方時の算定コードが正しくC200になっているか確認</span></li>
+          <li><span class="check-icon"></span><span>訪問看護指示書の郵送代は当院経費処理になっているか確認（患家・ステーションへの請求は不可）</span></li>
+          <li><span class="check-icon"></span><span>退院後訪問栄養食事指導料の同日算定時、指導時刻の記録が明確か確認</span></li>
+        </ul>
+
+        <p style="font-size:12px;font-weight:700;color:var(--navy);margin-top:16px;margin-bottom:6px;">【算定・レセプト関連】</p>
+        <ul class="checklist">
+          <li><span class="check-icon"></span><span>指定難病患者の遠隔連携診療料算定 — 受給者証の有無ではなく<strong>診断の有無</strong>で判断する運用に変更</span></li>
+          <li><span class="check-icon"></span><span>外来ベースアップ評価料（Ⅰ）（Ⅱ）— 2科目受診患者へのレセプト算定漏れがないか確認</span></li>
+          <li><span class="check-icon"></span><span>ベースアップ評価料の賃金改善実績報告書（8月提出分）の準備と収入・改善額の管理を確認</span></li>
+          <li><span class="check-icon"></span><span>生活習慣病管理料 — 他院・健診の血液検査結果を参照した場合の診療録記載を徹底</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="background:#f5f5f8;border-color:#c8c8dc;margin-top:8px;">
+      <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+        <span class="card-title" style="font-size:13px;color:#3a3a5c;">📌 補足：本資料で除外した主な項目</span>
+        <span class="chevron">▶</span>
+      </div>
+      <div class="card-body">
+        <p style="font-size:12.5px;color:var(--muted);margin-bottom:8px;">以下の項目を<strong>無床診療所に直接関連しない</strong>として省略しています。疑問がある場合は原文を参照ください。</p>
+        <ul style="font-size:12px;color:var(--muted);padding-left:1.2em;line-height:2.1;">
+          <li>急性期病院一般入院基本料・看護必要度・急性期総合体制加算（入院料）</li>
+          <li>医師事務作業補助体制加算・生成AI要件（入院病院向け）</li>
+          <li>DPC関連（その1 問1-1〜問15）</li>
+          <li>リハビリテーション関連入院加算・精神科入院料</li>
+          <li>手術・画像診断・特定保険医療材料の各疑義（その2 問94〜142）</li>
+          <li>嚥下調整食加算・調剤報酬・訪問看護療養費（別添5・6）</li>
+        </ul>
+      </div>
+    </div>
+
+  </div><!-- /panel-check -->
+
+</div><!-- /main -->
+
+<footer class="page-footer">
+  令和8年度診療報酬改定 疑義解釈その1（令和8年3月23日）・その2（令和8年4月1日） 厚生労働省保険局医療課 事務連絡より作成<br>
+  佐々木ハートクリニック 院内資料（医療事務 参照用）／ 令和8年6月1日施行<br>
+  ※ 本資料は理解を助けるための要約です。算定・届出の判断は必ず原文の疑義解釈資料および告示・通知を確認してください。
+</footer>
+
+<script>
+  function switchTab(id) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('panel-' + id).classList.add('active');
+    document.getElementById('tab-' + id).classList.add('active');
+  }
+</script>
+</body>
+</html>
